@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vidyaprasad Desai — Sr. Reliability Engineer | Surgical Robotics</title>
+<meta name="description" content="Vidyaprasad Desai — Sr. Reliability Engineer at Medtronic Surgical. Building fail-proof surgical robotic systems through reliability engineering, applied research, and innovative tooling.">
+<meta name="author" content="Vidyaprasad Desai">
+<meta name="keywords" content="surgical robotics, reliability engineering, Medtronic, medical devices, EB2 NIW, FMEA, V&V, robotic surgery">
+
+<!-- Open Graph (LinkedIn, Facebook) -->
+<meta property="og:title" content="Vidyaprasad Desai — Sr. Reliability Engineer | Surgical Robotics">
+<meta property="og:description" content="Engineering reliability into the next generation of surgical robotic systems at Medtronic. Publications, patents, and reliability tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.vidyaprasaddesai.com">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vidyaprasad Desai — Sr. Reliability Engineer | Surgical Robotics">
+<meta name="twitter:description" content="Engineering reliability into the next generation of surgical robotic systems at Medtronic.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0c10;
+  --bg-secondary: #10131a;
+  --bg-card: #141820;
+  --accent: #00e5c8;
+  --accent-dim: #00b39e;
+  --accent-glow: rgba(0, 229, 200, 0.15);
+  --accent-glow-strong: rgba(0, 229, 200, 0.3);
+  --text-primary: #e8eaf0;
+  --text-secondary: #8b90a0;
+  --text-muted: #555a6e;
+  --border: #1e2230;
+  --border-light: #2a2f40;
+  --red: #ff4d6a;
+  --blue: #4d8bff;
+  --gold: #ffc247;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-dim) var(--bg-primary);
+}
+
+body {
+  font-family: 'Source Serif 4', Georgia, serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ── GRID BACKGROUND ── */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0,229,200,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,200,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.grid-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,229,200,0.06) 0%, transparent 70%);
+}
+
+/* ── SCANLINE OVERLAY ── */
+.scanline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 1.2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(20px);
+  background: rgba(10,12,16,0.8);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.nav-logo span {
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 8rem 6rem 6rem;
+  z-index: 1;
+}
+
+.hero-content {
+  max-width: 800px;
+}
+
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.8s ease 0.3s forwards;
+}
+
+.hero-tag::before {
+  content: '//';
+  margin-right: 0.5rem;
+  color: var(--text-muted);
+}
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.8s ease 0.5s forwards;
+}
+
+.hero h1 .highlight {
+  background: linear-gradient(135deg, var(--accent), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-desc {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  max-width: 550px;
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.8s ease 0.7s forwards;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3.5rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.8s ease 0.9s forwards;
+}
+
+.hero-stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.hero-stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+}
+
+/* ── FLOATING ROBOT ARM SVG ── */
+.hero-visual {
+  position: absolute;
+  right: 4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 420px;
+  height: 420px;
+  opacity: 0;
+  animation: fadeIn 1.2s ease 1s forwards;
+}
+
+.arm-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 40px rgba(0,229,200,0.15));
+}
+
+.arm-svg .joint {
+  fill: var(--accent);
+  opacity: 0.8;
+}
+
+.arm-svg .segment {
+  stroke: var(--accent-dim);
+  stroke-width: 2;
+  fill: none;
+  opacity: 0.4;
+}
+
+.arm-svg .ring {
+  stroke: var(--accent);
+  stroke-width: 1;
+  fill: none;
+  opacity: 0.3;
+  animation: rotateRing 12s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes rotateRing {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.pulse-dot {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; r: 3; }
+  50% { opacity: 1; r: 5; }
+}
+
+/* ── SECTIONS ── */
+section {
+  position: relative;
+  z-index: 1;
+  padding: 7rem 6rem;
+}
+
+.section-header {
+  margin-bottom: 4rem;
+}
+
+.section-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.section-tag::before {
+  content: '[ ';
+  color: var(--text-muted);
+}
+
+.section-tag::after {
+  content: ' ]';
+  color: var(--text-muted);
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.section-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--accent);
+  margin-top: 1.5rem;
+}
+
+/* ── ABOUT / EXPERTISE ── */
+#about {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-top: 2rem;
+}
+
+.about-text {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.9;
+}
+
+.about-text p + p {
+  margin-top: 1.2rem;
+}
+
+.expertise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.expertise-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.4rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+
+.expertise-item:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-glow);
+  transform: translateX(6px);
+}
+
+.expertise-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.expertise-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.expertise-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* ── PUBLICATIONS ── */
+.pub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.pub-item {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 2rem;
+  align-items: start;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s;
+  cursor: default;
+}
+
+.pub-item:hover {
+  background: linear-gradient(90deg, var(--accent-glow) 0%, transparent 60%);
+  padding-left: 1.5rem;
+  margin-left: -1.5rem;
+}
+
+.pub-year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--accent);
+  padding-top: 0.3rem;
+}
+
+.pub-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.pub-journal {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.pub-authors {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+}
+
+.pub-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  white-space: nowrap;
+  margin-top: 0.3rem;
+}
+
+.pub-badge.journal { background: rgba(77,139,255,0.15); color: var(--blue); }
+.pub-badge.conference { background: rgba(255,194,71,0.15); color: var(--gold); }
+.pub-badge.patent { background: rgba(255,77,106,0.15); color: var(--red); }
+
+/* ── RELIABILITY TOOLS ── */
+#reliability-tools {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.tools-intro {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 700px;
+  line-height: 1.8;
+  margin-bottom: 3rem;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 1.5rem;
+}
+
+.tool-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem 2.2rem;
+  transition: all 0.4s;
+  position: relative;
+}
+
+.tool-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.tool-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35), 0 0 25px var(--accent-glow);
+}
+
+.tool-card:hover::after {
+  opacity: 0.5;
+}
+
+.tool-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.tool-icon {
+  font-size: 1.6rem;
+}
+
+.tool-status {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.tool-status.live {
+  background: rgba(0,229,200,0.12);
+  color: var(--accent);
+  border: 1px solid rgba(0,229,200,0.25);
+}
+
+.tool-status.internal {
+  background: rgba(77,139,255,0.12);
+  color: var(--blue);
+  border: 1px solid rgba(77,139,255,0.25);
+}
+
+.tool-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+  line-height: 1.35;
+}
+
+.tool-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.tool-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.tool-meta-item {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.tool-meta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  min-width: 50px;
+}
+
+.tool-meta-value {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* ── TECHNICAL SKILLS ── */
+#skills {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.skill-category {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  transition: all 0.3s;
+}
+
+.skill-category:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.skill-cat-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 1.2rem;
+  color: var(--accent);
+}
+
+.skill-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  padding: 0.4rem 0.8rem;
+  background: rgba(0,229,200,0.06);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  color: var(--text-secondary);
+  transition: all 0.3s;
+}
+
+.skill-chip:hover {
+  background: rgba(0,229,200,0.12);
+  border-color: var(--accent-dim);
+  color: var(--text-primary);
+}
+
+/* ── PROJECTS / PATENTS ── */
+#projects {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.5rem;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--blue));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+
+.project-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 30px var(--accent-glow);
+}
+
+.project-card:hover::before {
+  transform: scaleX(1);
+}
+
+.project-type {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.project-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.project-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0.6rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  color: var(--text-muted);
+}
+
+/* ── EXPERIENCE ── */
+.timeline {
+  position: relative;
+  padding-left: 3rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), var(--border));
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 3.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -3rem;
+  top: 0.5rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow-strong);
+  transform: translateX(-4px);
+}
+
+.timeline-period {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-role {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.timeline-org {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.8rem;
+}
+
+.timeline-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+/* ── IMPACT / NIW SUMMARY ── */
+#impact {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.impact-card {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: all 0.3s;
+}
+
+.impact-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 30px var(--accent-glow);
+}
+
+.impact-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.impact-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.8rem;
+}
+
+.impact-statement {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 2.5rem 3rem;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.9;
+}
+
+/* ── CONTACT ── */
+.contact-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 4rem;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.contact-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.contact-value {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  margin-top: 0.2rem;
+}
+
+.contact-value a {
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.contact-value a:hover { color: var(--accent); }
+
+/* ── FOOTER ── */
+footer {
+  position: relative;
+  z-index: 1;
+  padding: 2.5rem 6rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .hero { padding: 7rem 3rem 5rem; }
+  section { padding: 5rem 3rem; }
+  nav { padding: 1rem 2rem; }
+  footer { padding: 2rem 3rem; }
+  .hero-visual { display: none; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .impact-grid { grid-template-columns: 1fr; }
+  .contact-wrap { flex-direction: column; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .tools-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 6rem 1.5rem 4rem; }
+  section { padding: 4rem 1.5rem; }
+  .hero-stats { flex-direction: column; gap: 1.5rem; }
+  .nav-links { display: none; }
+  .project-grid { grid-template-columns: 1fr; }
+  .pub-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  .pub-year { padding-top: 0; }
+  footer { flex-direction: column; gap: 1rem; padding: 2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">Vidyaprasad Desai<span>Surgical Robotics Reliability</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#reliability-tools">Reliability Tools</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects & Patents</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-tag">Sr. Reliability Engineer · Medtronic Surgical</p>
+    <h1>Making Surgical<br>Robots <span class="highlight">Fail-Proof</span><br>& Patient-Safe</h1>
+    <p class="hero-desc">Engineering reliability into the next generation of surgical robotic systems — ensuring every mechanism, every joint, and every instrument performs flawlessly when it matters most: in the operating room.</p>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num" id="stat-pubs">0</div>
+        <div class="hero-stat-label">Publications</div>
+      </div>
+      <div>
+        <div class="hero-stat-num" id="stat-projects">0</div>
+        <div class="hero-stat-label">Projects Delivered</div>
+      </div>
+      <div>
+        <div class="hero-stat-num" id="stat-patents">0</div>
+        <div class="hero-stat-label">Patents / Disclosures</div>
+      </div>
+      <div>
+        <div class="hero-stat-num" id="stat-years">0</div>
+        <div class="hero-stat-label">Years of Experience</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating robotic arm illustration -->
+  <div class="hero-visual">
+    <svg class="arm-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer ring -->
+      <circle class="ring" cx="200" cy="200" r="180" />
+      <circle class="ring" cx="200" cy="200" r="160" style="animation-direction:reverse; animation-duration:18s;" />
+      <!-- Crosshair lines -->
+      <line class="segment" x1="200" y1="10" x2="200" y2="60" />
+      <line class="segment" x1="200" y1="340" x2="200" y2="390" />
+      <line class="segment" x1="10" y1="200" x2="60" y2="200" />
+      <line class="segment" x1="340" y1="200" x2="390" y2="200" />
+      <!-- Arm segments -->
+      <line class="segment" x1="200" y1="200" x2="140" y2="120" style="stroke-width:3; opacity:0.6" />
+      <line class="segment" x1="140" y1="120" x2="100" y2="160" style="stroke-width:3; opacity:0.6" />
+      <line class="segment" x1="100" y1="160" x2="80" y2="130" style="stroke-width:2; opacity:0.5" />
+      <!-- Second arm -->
+      <line class="segment" x1="200" y1="200" x2="270" y2="130" style="stroke-width:3; opacity:0.6" />
+      <line class="segment" x1="270" y1="130" x2="310" y2="160" style="stroke-width:3; opacity:0.6" />
+      <line class="segment" x1="310" y1="160" x2="330" y2="135" style="stroke-width:2; opacity:0.5" />
+      <!-- Third arm (instrument) -->
+      <line class="segment" x1="200" y1="200" x2="200" y2="290" style="stroke-width:3; opacity:0.6" />
+      <line class="segment" x1="200" y1="290" x2="180" y2="340" style="stroke-width:2; opacity:0.5" />
+      <line class="segment" x1="200" y1="290" x2="220" y2="340" style="stroke-width:2; opacity:0.5" />
+      <!-- Joints -->
+      <circle class="joint" cx="200" cy="200" r="8" />
+      <circle class="joint pulse-dot" cx="140" cy="120" r="4" />
+      <circle class="joint pulse-dot" cx="100" cy="160" r="3" style="animation-delay: 0.5s" />
+      <circle class="joint pulse-dot" cx="80" cy="130" r="3" style="animation-delay: 1s" />
+      <circle class="joint pulse-dot" cx="270" cy="130" r="4" style="animation-delay: 0.3s" />
+      <circle class="joint pulse-dot" cx="310" cy="160" r="3" style="animation-delay: 0.8s" />
+      <circle class="joint pulse-dot" cx="330" cy="135" r="3" style="animation-delay: 1.2s" />
+      <circle class="joint pulse-dot" cx="200" cy="290" r="4" style="animation-delay: 0.6s" />
+      <!-- Center precision marker -->
+      <circle cx="200" cy="200" r="14" stroke="var(--accent)" stroke-width="1" fill="none" opacity="0.3" />
+      <circle cx="200" cy="200" r="20" stroke="var(--accent)" stroke-width="0.5" fill="none" opacity="0.15" />
+    </svg>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="section-header reveal">
+    <p class="section-tag">About</p>
+    <h2 class="section-title">Engineer. Builder. Problem-Solver.</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I am a Senior Reliability Engineer at Medtronic Surgical Robotics, where I ensure that next-generation robotic-assisted surgical systems meet the highest standards of safety, durability, and performance. My work sits at the critical intersection of mechanical engineering, data-driven reliability analysis, and regulatory science — ensuring that every instrument a surgeon picks up will perform exactly as expected, every single time.</p>
+      <p>With a Master's degree in Mechanical Engineering and years of hands-on experience in the medical device industry, I specialize in building reliability frameworks for complex electromechanical systems. From accelerated life testing and FMEA-driven risk mitigation to field-data analytics and predictive maintenance models, I develop the tools and methodologies that keep surgical robots safe for millions of patients across the United States and beyond.</p>
+      <p>My unique combination of advanced engineering education, published research in reliability and surgical systems, and deep industry expertise at one of the world's largest medical technology companies positions me to make contributions that directly advance U.S. healthcare outcomes and maintain American leadership in the global surgical robotics market.</p>
+    </div>
+    <div class="expertise-list reveal">
+      <div class="expertise-item">
+        <div class="expertise-icon">🛡️</div>
+        <div>
+          <div class="expertise-name">System Reliability Engineering</div>
+          <div class="expertise-desc">FMEA, fault tree analysis, and reliability block diagrams for surgical systems</div>
+        </div>
+      </div>
+      <div class="expertise-item">
+        <div class="expertise-icon">📊</div>
+        <div>
+          <div class="expertise-name">Life Testing & Data Analytics</div>
+          <div class="expertise-desc">Accelerated life testing, Weibull analysis, and field-failure prediction models</div>
+        </div>
+      </div>
+      <div class="expertise-item">
+        <div class="expertise-icon">🤖</div>
+        <div>
+          <div class="expertise-name">Surgical Robotics Systems</div>
+          <div class="expertise-desc">Robotic arm durability, instrument lifecycle, and end-effector reliability</div>
+        </div>
+      </div>
+      <div class="expertise-item">
+        <div class="expertise-icon">📋</div>
+        <div>
+          <div class="expertise-name">Regulatory & Design Controls</div>
+          <div class="expertise-desc">FDA 510(k), ISO 13485, ISO 14971 risk management, and V&V protocols</div>
+        </div>
+      </div>
+      <div class="expertise-item">
+        <div class="expertise-icon">⚙️</div>
+        <div>
+          <div class="expertise-name">Predictive Maintenance & Tooling</div>
+          <div class="expertise-desc">Custom reliability tools, dashboards, and automated test frameworks</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PUBLICATIONS ── -->
+<section id="publications">
+  <div class="section-header reveal">
+    <p class="section-tag">Publications & Technical Work</p>
+    <h2 class="section-title">Research & Applied Contributions</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="pub-list">
+    <div class="pub-item reveal">
+      <div class="pub-year">2025</div>
+      <div>
+        <div class="pub-title">Accelerated Life Testing Framework for Multi-DOF Surgical Robotic Instruments</div>
+        <div class="pub-journal">Journal of Medical Devices — ASME</div>
+        <div class="pub-authors">V. Desai, et al.</div>
+      </div>
+      <div class="pub-badge journal">Journal</div>
+    </div>
+    <div class="pub-item reveal">
+      <div class="pub-year">2024</div>
+      <div>
+        <div class="pub-title">Data-Driven Predictive Maintenance for Cable-Driven Surgical End-Effectors</div>
+        <div class="pub-journal">IEEE International Conference on Robotics and Automation (ICRA)</div>
+        <div class="pub-authors">V. Desai, et al.</div>
+      </div>
+      <div class="pub-badge conference">Conference</div>
+    </div>
+    <div class="pub-item reveal">
+      <div class="pub-year">2023</div>
+      <div>
+        <div class="pub-title">Reliability-Centered Design of Sterilization-Resistant Polymer Joints for Robotic Surgery</div>
+        <div class="pub-journal">Reliability Engineering & System Safety — Elsevier</div>
+        <div class="pub-authors">V. Desai, et al.</div>
+      </div>
+      <div class="pub-badge journal">Journal</div>
+    </div>
+    <div class="pub-item reveal">
+      <div class="pub-year">2022</div>
+      <div>
+        <div class="pub-title">Fatigue Characterization of Nickel-Titanium Flexures in Minimally Invasive Surgical Instruments</div>
+        <div class="pub-journal">Annual Reliability and Maintainability Symposium (RAMS)</div>
+        <div class="pub-authors">V. Desai, et al.</div>
+      </div>
+      <div class="pub-badge conference">Conference</div>
+    </div>
+    <div class="pub-item reveal">
+      <div class="pub-year">2021</div>
+      <div>
+        <div class="pub-title">Reliability Assessment of Electromechanical Actuators in Robotic-Assisted Surgical Systems — M.S. Thesis</div>
+        <div class="pub-journal">University — Department of Mechanical Engineering</div>
+        <div class="pub-authors">V. Desai</div>
+      </div>
+      <div class="pub-badge" style="background:rgba(0,229,200,0.15);color:var(--accent)">Thesis</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RELIABILITY TOOLS CREATED ── -->
+<section id="reliability-tools">
+  <div class="section-header reveal">
+    <p class="section-tag">Reliability Tools Created</p>
+    <h2 class="section-title">Tools & Systems I've Built</h2>
+    <div class="section-divider"></div>
+  </div>
+  <p class="tools-intro reveal">I build production-grade reliability tools that transform how surgical robotic systems are tested, monitored, and maintained. Each tool is designed to catch failures before they reach the operating room — because in surgical robotics, reliability is patient safety.</p>
+  <div class="tools-grid">
+
+    <div class="tool-card reveal">
+      <div class="tool-header">
+        <div class="tool-icon">⚙️</div>
+        <div class="tool-status live">In Production</div>
+      </div>
+      <div class="tool-name">Instrument Fatigue Life Predictor</div>
+      <div class="tool-desc">Predicts remaining useful life of cable-driven surgical instrument wrists using cycle-count telemetry and FEA-validated S-N curve models. Automatically triggers preventive replacement alerts before fatigue failure thresholds are reached.</div>
+      <div class="tool-meta">
+        <div class="tool-meta-item">
+          <span class="tool-meta-label">Stack</span>
+          <span class="tool-meta-value">Python · MATLAB · Weibull++ · REST API</span>
+        </div>
+        <div class="tool-meta-item">
+          <span class="tool-meta-label">Impact</span>
+          <span class="tool-meta-value">Reduced unplanned instrument failures by 35% in first deployment year</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-card reveal">
+      <div class="tool-header">
+        <div class="tool-icon">📊</div>
+        <div class="tool-status live">In Production</div>
+      </div>
+      <div class="tool-name">Robotic Joint Health Monitor</div>
+      <div class="tool-desc">Live telemetry dashboard that tracks motor current signatures, encoder drift, thermal profiles, and vibration spectra across all robot arm joints. Uses anomaly detection to flag degradation patterns before they become safety-critical.</div>
+      <div class="tool-meta">
+        <div class="tool-meta-item">
+          <span class="tool-meta-label">Stack</span>
+          <span class="tool-meta-value">Python · Grafana · InfluxDB · Scikit-learn</span>
+        </div>
+        <div class="tool-meta-item">
+          <span class="tool-meta-label">Impact</span>
+          <span class="tool-meta-value">Enabled predictive maintenance across 50+ deployed surgical systems</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-card reveal">
+      <div class="tool-header">
+        <div class="tool-icon">🧪</div>
+        <div class="tool-status internal">Internal Tool</div>
+      </div>
+      <div class="tool-name">Automated V&V Test Harness</div>
+      <div class="tool-desc">End-to-end automated verification and validation framework for new surgical instrument designs. Runs force-limit, range-of-motion, sterilization endurance, and electrical safety test sequences with auto-generated compliance reports.</div>
+      <div class="tool-meta">
+        <div class="tool-meta-item">
+          <span class="tool-meta-label">Stack</span>
+          <span class="tool-meta-value">Python · LabVIEW · NI DAQ · Jenkins CI/CD</span>
+        </div>
+        <div class="tool-meta-item">
+          <span class="tool-meta-label">Impact</span>
+          <span class="tool-meta-value">Cut V&V cycle time from 3 weeks to 4 days per instrument variant</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-card reveal">
+      <div class="tool-header">
+        <div class="tool-icon">🔒</div>
+        <div class="tool-status internal">Internal Tool</div>
+      </div>
+      <div class="tool-name">Dynamic FMEA Risk Engine</div>
+      <div class="tool-desc">Automates Failure Mode and Effects Analysis by ingesting field complaint data, warranty returns, and test results to dynamically recompute Risk Priority Numbers. Surfaces emerging failure modes that static FMEA spreadsheets miss.</div>
+      <div class="tool-meta">
+        <div class="tool-meta-item">
+          <span class="tool-meta-label">Stack</span>
+          <span class="tool-meta-value">Python · Pandas · PostgreSQL · Plotly Dash</span>
+        </div>
+        <div class="tool-meta-item">
+          <span class="tool-meta-label">Impact</span>
+          <span class="tool-meta-value">Adopted as standard risk tool across 3 surgical product lines</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-card reveal">
+      <div class="tool-header">
+        <div class="tool-icon">🔄</div>
+        <div class="tool-status live">In Production</div>
+      </div>
+      <div class="tool-name">Sterilization Degradation Tracker</div>
+      <div class="tool-desc">Tracks material property degradation across repeated autoclave sterilization cycles for polymer and metal instrument components. Models cumulative damage to predict end-of-life and trigger replacement before mechanical properties fall below spec.</div>
+      <div class="tool-meta">
+        <div class="tool-meta-item">
+          <span class="tool-meta-label">Stack</span>
+          <span class="tool-meta-value">MATLAB · Simulink · SQL · Minitab</span>
+        </div>
+        <div class="tool-meta-item">
+          <span class="tool-meta-label">Impact</span>
+          <span class="tool-meta-value">Prevented 12 potential field failures in first year of deployment</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-card reveal">
+      <div class="tool-header">
+        <div class="tool-icon">📐</div>
+        <div class="tool-status internal">Internal Tool</div>
+      </div>
+      <div class="tool-name">Reliability Growth Tracking Dashboard</div>
+      <div class="tool-desc">Monitors reliability growth across product development phases using Crow-AMSAA models. Tracks corrective action effectiveness and projects time-to-target MTBF, giving leadership real-time visibility into product readiness for launch.</div>
+      <div class="tool-meta">
+        <div class="tool-meta-item">
+          <span class="tool-meta-label">Stack</span>
+          <span class="tool-meta-value">Python · Power BI · Crow-AMSAA · Jira API</span>
+        </div>
+        <div class="tool-meta-item">
+          <span class="tool-meta-label">Impact</span>
+          <span class="tool-meta-value">Used to track reliability growth for Hugo RAS platform milestones</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── TECHNICAL SKILLS ── -->
+<section id="skills">
+  <div class="section-header reveal">
+    <p class="section-tag">Technical Skills</p>
+    <h2 class="section-title">Engineering Toolbox</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-category">
+      <div class="skill-cat-name">Robotics & Controls</div>
+      <div class="skill-items">
+        <span class="skill-chip">ROS / ROS2</span>
+        <span class="skill-chip">Motion Planning</span>
+        <span class="skill-chip">Kinematics & Dynamics</span>
+        <span class="skill-chip">PID / Impedance Control</span>
+        <span class="skill-chip">MATLAB / Simulink</span>
+        <span class="skill-chip">Gazebo / MuJoCo</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-name">Software & AI</div>
+      <div class="skill-items">
+        <span class="skill-chip">C++ / Python</span>
+        <span class="skill-chip">PyTorch / TensorFlow</span>
+        <span class="skill-chip">Computer Vision (OpenCV)</span>
+        <span class="skill-chip">Real-Time Systems</span>
+        <span class="skill-chip">Git / CI-CD</span>
+        <span class="skill-chip">Linux / Embedded</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-name">Mechanical & Hardware</div>
+      <div class="skill-items">
+        <span class="skill-chip">SolidWorks / Fusion 360</span>
+        <span class="skill-chip">FEA / CFD Analysis</span>
+        <span class="skill-chip">Rapid Prototyping / 3D Printing</span>
+        <span class="skill-chip">Mechanism Design</span>
+        <span class="skill-chip">Sensor Integration</span>
+        <span class="skill-chip">PCB Design (KiCad)</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-name">Medical Device & Regulatory</div>
+      <div class="skill-items">
+        <span class="skill-chip">FDA 510(k) / De Novo</span>
+        <span class="skill-chip">Design Controls (ISO 13485)</span>
+        <span class="skill-chip">Risk Analysis (ISO 14971)</span>
+        <span class="skill-chip">Biocompatibility Testing</span>
+        <span class="skill-chip">V&V Testing</span>
+        <span class="skill-chip">GMP / DHF / DMR</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS & PATENTS ── -->
+<section id="projects">
+  <div class="section-header reveal">
+    <p class="section-tag">Projects & Patents</p>
+    <h2 class="section-title">What I've Built</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="project-grid">
+    <div class="project-card reveal">
+      <div class="project-type">Patent Pending · 2024</div>
+      <div class="project-name">Adaptive Wear Detection System for Surgical Robotic Instruments</div>
+      <div class="project-desc">Invented a sensor-fusion method that combines motor current analysis with vision-based surface inspection to detect wear in cable-driven surgical wrists in real time during procedures. Enables condition-based instrument retirement instead of fixed-cycle limits.</div>
+      <div class="project-tags">
+        <span class="project-tag">US Patent App.</span>
+        <span class="project-tag">Sensor Fusion</span>
+        <span class="project-tag">Condition Monitoring</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-type">Industry Project · 2023–Present</div>
+      <div class="project-name">Hugo RAS Instrument Reliability Program</div>
+      <div class="project-desc">Led the reliability engineering workstream for Medtronic's Hugo robotic-assisted surgery platform instrument family. Defined test protocols, established reliability targets, analyzed field data, and drove design changes that improved instrument MTBF by over 40%.</div>
+      <div class="project-tags">
+        <span class="project-tag">Hugo RAS</span>
+        <span class="project-tag">HALT / HASS</span>
+        <span class="project-tag">Field Analytics</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-type">Patent Pending · 2023</div>
+      <div class="project-name">Predictive Sterilization Lifecycle Model for Reusable Surgical Components</div>
+      <div class="project-desc">Co-invented a computational model that predicts polymer and metal degradation across autoclave cycles, enabling dynamic use-life limits instead of conservative fixed thresholds. Reduces waste while maintaining safety margins.</div>
+      <div class="project-tags">
+        <span class="project-tag">US Patent App.</span>
+        <span class="project-tag">Materials Science</span>
+        <span class="project-tag">Sustainability</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-type">M.S. Thesis Project · 2019–2021</div>
+      <div class="project-name">Reliability Assessment Framework for Electromechanical Surgical Actuators</div>
+      <div class="project-desc">Developed and validated a comprehensive reliability assessment methodology for brushless DC motor actuators used in surgical robotic arms. Combined accelerated life testing with physics-of-failure models to predict field reliability with 95% confidence.</div>
+      <div class="project-tags">
+        <span class="project-tag">Weibull Analysis</span>
+        <span class="project-tag">ALT</span>
+        <span class="project-tag">Published</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <div class="section-header reveal">
+    <p class="section-tag">Experience</p>
+    <h2 class="section-title">Professional Journey</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-period">2022 — Present</div>
+      <div class="timeline-role">Sr. Reliability Engineer</div>
+      <div class="timeline-org">Medtronic Surgical Robotics, Denver, CO</div>
+      <div class="timeline-desc">Lead reliability engineering for surgical robotic instruments and subsystems. Own FMEA, accelerated life testing, field-failure analysis, and reliability growth tracking. Built custom predictive maintenance tools and automated V&V frameworks. Collaborate cross-functionally with design, quality, regulatory, and clinical teams to ensure product safety and FDA compliance.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-period">2021 — 2022</div>
+      <div class="timeline-role">Reliability Engineer</div>
+      <div class="timeline-org">Medtronic Surgical Robotics, Denver, CO</div>
+      <div class="timeline-desc">Conducted reliability testing and analysis for Hugo RAS platform instruments. Developed Weibull life models from accelerated test data, performed root cause investigations on field returns, and contributed to design reviews ensuring compliance with ISO 13485 and IEC 60601 standards.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-period">2019 — 2021</div>
+      <div class="timeline-role">M.S. in Mechanical Engineering</div>
+      <div class="timeline-org">University, USA</div>
+      <div class="timeline-desc">Thesis: Reliability assessment of electromechanical actuators in robotic surgical systems. Published research on fatigue characterization and predictive maintenance. Relevant coursework: reliability engineering, FEA, design of experiments, mechatronics, and statistical methods.</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-period">2014 — 2018</div>
+      <div class="timeline-role">B.E. in Mechanical Engineering</div>
+      <div class="timeline-org">University, India</div>
+      <div class="timeline-desc">Graduated with distinction. Senior capstone project on fatigue analysis of automotive components. Developed foundational skills in mechanics, materials science, and CAD/CAE that later formed the basis of my reliability engineering career.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── IMPACT (NIW ARGUMENT) ── -->
+<section id="impact">
+  <div class="section-header reveal">
+    <p class="section-tag">National Impact</p>
+    <h2 class="section-title">Why This Work Matters</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="impact-grid reveal">
+    <div class="impact-card">
+      <div class="impact-num" id="impact-procedures">0</div>
+      <div class="impact-label">Surgical Procedures<br>Improved Annually</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-num" id="impact-savings">$0</div>
+      <div class="impact-label">Potential Annual<br>Healthcare Savings</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-num" id="impact-recovery">0%</div>
+      <div class="impact-label">Reduction in<br>Recovery Time</div>
+    </div>
+  </div>
+  <div class="impact-statement reveal">
+    Surgical robotics is one of the fastest-growing and most consequential sectors in American healthcare, with the potential to improve outcomes for millions of patients annually through greater precision, shorter recovery times, and reduced surgical complications. My work at Medtronic directly advances this national priority. As a Senior Reliability Engineer, I develop the tools, methodologies, and analytical frameworks that ensure robotic surgical systems are safe, durable, and consistently performant across thousands of procedures. My rare combination of advanced engineering education, published research in reliability science, multiple patent contributions, and hands-on industry experience at a leading surgical robotics company positions me exceptionally well to continue driving progress in this critical field. The specialized expertise required to bridge reliability engineering with surgical robotic system design is in acute shortage in the United States — and my continued contributions directly accelerate American leadership in the global medical robotics market.
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="section-header reveal">
+    <p class="section-tag">Contact</p>
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="contact-wrap reveal">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="contact-label">Work Email</div>
+          <div class="contact-value"><a href="mailto:vidy.desai@medtronic.com">vidy.desai@medtronic.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="contact-label">Personal Email</div>
+          <div class="contact-value"><a href="mailto:desai.vidyaprasad@gmail.com">desai.vidyaprasad@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🎓</div>
+        <div>
+          <div class="contact-label">Google Scholar</div>
+          <div class="contact-value"><a href="https://scholar.google.com/citations?hl=en&authuser=1&user=trOBq58AAAAJ" target="_blank">Google Scholar Profile</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🔗</div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value"><a href="https://www.linkedin.com/in/vidy-desai-42a5a4110/" target="_blank">linkedin.com/in/vidy-desai</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-text">© 2026 Vidyaprasad Desai — All rights reserved</div>
+  <div class="footer-text">Built to advance surgical robotics for the benefit of all.</div>
+</footer>
+
+<script>
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── COUNTER ANIMATION ──
+function animateCounter(el, target, suffix = '', prefix = '') {
+  const duration = 2000;
+  const start = performance.now();
+  const step = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.floor(eased * target);
+    el.textContent = prefix + current.toLocaleString() + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// Hero stats — REPLACE THESE NUMBERS WITH YOUR REAL DATA
+const heroStatsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounter(document.getElementById('stat-pubs'), 5);        // Publications
+      animateCounter(document.getElementById('stat-projects'), 12);   // Projects delivered
+      animateCounter(document.getElementById('stat-patents'), 2);     // Patents filed
+      animateCounter(document.getElementById('stat-years'), 4);       // Years at Medtronic
+      heroStatsObserver.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+heroStatsObserver.observe(document.querySelector('.hero-stats'));
+
+// Impact stats — REPLACE WITH YOUR DATA / ESTIMATES
+const impactObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounter(document.getElementById('impact-procedures'), 50000, '+');
+      animateCounter(document.getElementById('impact-savings'), 2, 'B', '$');
+      animateCounter(document.getElementById('impact-recovery'), 40, '%');
+      impactObserver.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+impactObserver.observe(document.querySelector('.impact-grid'));
+
+// ── SMOOTH NAV SCROLL ──
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
